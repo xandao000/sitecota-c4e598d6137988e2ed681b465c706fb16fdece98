@@ -1,0 +1,123 @@
+<section id="tab-configuracoes" role="tabpanel" class="tab-content hidden">
+    <header class="page-header">
+        <h1>⚙️ Configurações do Sistema</h1>
+        <p class="page-subtitle">Gerencie as configurações globais do sistema de cotação</p>
+    </header>
+
+    <div class="info-card">
+        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <div>
+            <h3>Configurações Globais</h3>
+            <p>Estas configurações afetam todo o sistema. Alterações serão aplicadas imediatamente para todos os usuários. Apenas administradores podem modificar estas configurações.</p>
+        </div>
+    </div>
+
+    <div class="config-cards-grid">
+        <div class="config-card">
+            <span class="config-label">Prazo de Cotação</span>
+            <h2 id="config-display-prazo">15</h2>
+            <p class="config-unit">dias</p>
+        </div>
+        <div class="config-card">
+            <span class="config-label">Fornecedores por Cotação</span>
+            <h2 id="config-display-fornecedores">5</h2>
+            <p class="config-unit">máx. simultâneo</p>
+        </div>
+        <div class="config-card">
+            <span class="config-label">Alerta de Vencimento</span>
+            <h2 id="config-display-alerta">120</h2>
+            <p class="config-unit">dias de antecedência</p>
+        </div>
+    </div>
+
+    <div class="config-section card-premium">
+        <h2>Regras de Cotação</h2>
+        <p class="section-subtitle">Defina os parâmetros padrão para cotações de materiais</p>
+        
+        <div class="form-grid">
+            <div class="config-form-group">
+                <label for="configPrazoCotacao">Período Padrão (dias)</label>
+                <input type="number" id="configPrazoCotacao" min="1" max="90" value="15">
+                <small class="hint-text">Tempo padrão concedido aos fornecedores</small>
+            </div>
+
+            <div class="config-form-group">
+                <label for="configMaxFornecedores">Máximo de Fornecedores</label>
+                <input type="number" id="configMaxFornecedores" min="2" max="20" value="5">
+                <small class="hint-text">Limite de participantes por cotação</small>
+            </div>
+
+            <div class="config-form-group">
+                <label for="configItensPorCotacao">Itens por Página</label>
+                <input type="number" id="configItensPorCotacao" min="5" max="50" value="10">
+                <small class="hint-text">Exibição no mapa de cotação</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="config-section card-premium">
+        <h2>Configurações Gerais e Preferências</h2>
+        <p class="section-subtitle">Ajustes visuais e de comportamento do sistema</p>
+
+        <div class="form-grid">
+            <div class="config-form-group">
+                <label for="configNomeInstituicao">Nome da Instituição</label>
+                <input type="text" id="configNomeInstituicao" placeholder="Ex: Faculdade Paulo Picanço" value="Faculdade Paulo Picanço">
+                <small class="hint-text">Nome exibido em documentos exportados</small>
+            </div>
+
+            <div class="config-form-group">
+                <label for="configMoedaPadrao">Moeda Padrão</label>
+                <select id="configMoedaPadrao">
+                    <option value="BRL" selected>Real (R$)</option>
+                    <option value="USD">Dólar (US$)</option>
+                    <option value="EUR">Euro (€)</option>
+                </select>
+                <small class="hint-text">Símbolo usado em todos os relatórios</small>
+            </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <div class="toggles-grid">
+            <label class="config-toggle-card" for="configEnviarNotificacoes">
+                <div class="toggle-info">
+                    <span class="toggle-title">📧 Notificações por E-mail</span>
+                    <small>Ativar alertas automáticos para eventos importantes</small>
+                </div>
+                <div class="toggle-checkbox">
+                    <input type="checkbox" id="configEnviarNotificacoes" checked>
+                </div>
+            </label>
+
+            <label class="config-toggle-card" for="configExibirRelatorios">
+                <div class="toggle-info">
+                    <span class="toggle-title">📊 Gráficos de Relatórios</span>
+                    <small>Mostrar visualizações em gráfico nos relatórios de gastos</small>
+                </div>
+                <div class="toggle-checkbox">
+                    <input type="checkbox" id="configExibirRelatorios" checked>
+                </div>
+            </label>
+
+            <label class="config-toggle-card" for="configTemaEscuro">
+                <div class="toggle-info">
+                    <span class="toggle-title">🌙 Tema Escuro</span>
+                    <small>Ativar cores escuras para ambientes com pouca luz</small>
+                </div>
+                <div class="toggle-checkbox">
+                    <input type="checkbox" id="configTemaEscuro">
+                </div>
+            </label>
+        </div>
+    </div>
+
+    <div class="config-actions">
+        <button id="btnSalvarConfiguracoes" type="button" class="btn-primary">💾 Salvar Configurações</button>
+        <button id="btnResetarConfiguracoes" type="button" class="btn-secondary">↻ Restaurar Padrões</button>
+    </div>
+</section>

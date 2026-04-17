@@ -1,0 +1,25 @@
+<section id="tab-materiais" role="tabpanel" class="tab-content hidden">
+    <div class="card-premium">
+        <div class="table-header">
+            <h2>Cadastro de Material</h2>
+            <div class="table-actions">
+                <input id="buscarMaterial" type="search" class="table-search" placeholder="Buscar material..." autocomplete="off">
+                <button id="btnLimparMateriais" type="button" class="btn-danger"><span aria-hidden="true">🗑️</span> Limpar Todos</button>
+            </div>
+        </div>
+        <form id="formMaterial" class="inline-form" autocomplete="off">
+            <div class="form-group">
+                <label for="nomeMaterial">Nome do Material</label>
+                <input type="text" id="nomeMaterial" placeholder="Ex: Resina EA3 Opallis" autocomplete="off" required>
+            </div>
+            <button type="submit" class="btn-primary">Salvar Produto</button>
+        </form>
+        
+        <div class="table-responsive">
+            <table class="table-simple">
+                <thead><tr><th>Descrição</th><th>Ação</th></tr></thead>
+                <tbody id="corpoMateriais"></tbody>
+            </table>
+        </div>
+    </div>
+</section>

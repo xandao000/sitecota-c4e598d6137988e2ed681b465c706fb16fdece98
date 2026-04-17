@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <div id="loginScreen" class="login-screen hidden">
+        <div class="login-wrapper">
+            
+            <div id="loginForm" class="login-card">
+                <div class="login-brand">
+                    <div class="brand-icon">📦</div>
+                    <h2>Bem-vindo de volta!</h2>
+                    <p>Faça login para gerenciar suas cotações</p>
+                </div>
+                
+                <div id="loginFeedback" class="login-feedback hidden" role="alert" aria-live="assertive"></div>
+                
+                <form id="formLogin" class="login-form">
+                    <div class="form-group">
+                        <label for="loginUsuario">Usuário</label>
+                        <div class="input-with-icon-modern">
+                            <span>👤</span>
+                            <input type="text" id="loginUsuario" placeholder="Digite seu usuário" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginSenha">Senha</label>
+                        <div class="input-with-icon-modern">
+                            <span>🔒</span>
+                            <input type="password" id="loginSenha" placeholder="Digite sua senha" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary btn-full-width">Entrar no Sistema</button>
+                </form>
+                
+                <div class="login-footer">
+                    <p>Não tem uma conta?</p>
+                    <button type="button" class="btn-link-modern" id="btnMostrarCriarConta">Criar conta grátis</button>
+                </div>
+            </div>
+
+            <div id="createAccountForm" class="login-card hidden">
+                <div class="login-brand">
+                    <div class="brand-icon">🚀</div>
+                    <h2>Crie sua conta</h2>
+                    <p>Comece a economizar nas suas compras</p>
+                </div>
+                
+                <form id="formCriarConta" class="login-form">
+                    <div class="form-group">
+                        <label for="criarNome">Nome Completo</label>
+                        <div class="input-with-icon-modern">
+                            <span>📝</span>
+                            <input type="text" id="criarNome" placeholder="Seu nome completo" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="criarEmail">E-mail</label>
+                        <div class="input-with-icon-modern">
+                            <span>✉️</span>
+                            <input type="email" id="criarEmail" placeholder="seu@email.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid-layout">
+                        <div class="form-group">
+                            <label for="criarUsuario">Usuário</label>
+                            <div class="input-with-icon-modern">
+                                <span>👤</span>
+                                <input type="text" id="criarUsuario" placeholder="Seu usuário" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="criarSenha">Senha</label>
+                            <div class="input-with-icon-modern">
+                                <span>🔒</span>
+                                <input type="password" id="criarSenha" placeholder="Mín. 6 letras" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="criarConfirmaSenha">Confirmar Senha</label>
+                        <div class="input-with-icon-modern">
+                            <span>🔐</span>
+                            <input type="password" id="criarConfirmaSenha" placeholder="Repita a senha" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary btn-full-width">Finalizar Cadastro</button>
+                </form>
+                
+                <div class="login-footer">
+                    <p>Já tem uma conta?</p>
+                    <button type="button" class="btn-link-modern" id="btnMostrarLogin">Fazer login agora</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    {% include 'dashboard.html' %}
+    {% include 'mapa_cotacao.html' %}
+    {% include 'fornecedores.html' %}
+    {% include 'usuarios.html' %}
+    {% include 'materiais.html' %}
+    {% include 'relatorio_gastos.html' %}
+    {% include 'cotacoes_finalizadas.html' %}
+    {% include 'gastos_periodo.html' %}
+    {% include 'configuracoes.html' %}
+    {% endblock %}

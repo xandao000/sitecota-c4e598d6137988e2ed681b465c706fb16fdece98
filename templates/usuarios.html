@@ -1,0 +1,69 @@
+<section id="tab-usuarios" role="tabpanel" class="tab-content hidden">
+    <div class="card-premium">
+        <div class="table-header">
+            <div>
+                <h2>Usuários</h2>
+                <p>Crie e gerencie logins para cada pessoa.</p>
+            </div>
+            <div class="table-actions">
+                <input id="buscarUsuario" type="search" class="table-search" placeholder="Buscar usuário..." autocomplete="off">
+                <button id="btnNovoUsuario" type="button" class="btn-primary">Novo Usuário</button>
+            </div>
+        </div>
+        <div id="userFormContainer" class="user-form-container hidden">
+            <form id="formUsuario" class="card-premium" autocomplete="off">
+                <div class="summary-grid">
+                    <div class="form-group">
+                        <label for="usuarioNome">Nome completo</label>
+                        <input type="text" id="usuarioNome" placeholder="Nome completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="usuarioEmail">E-mail</label>
+                        <input type="email" id="usuarioEmail" placeholder="email@facpp.edu.br" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="usuarioLogin">Usuário</label>
+                        <input type="text" id="usuarioLogin" placeholder="Nome de login" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="usuarioSenha">Senha</label>
+                        <input type="password" id="usuarioSenha" placeholder="Senha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="usuarioFuncao">Função</label>
+                        <select id="usuarioFuncao">
+                            <option value="Solicitante">Solicitante</option>
+                            <option value="Atendente">Atendente</option>
+                            <option value="Administrador">Administrador</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="usuarioMatricula">Matrícula/ID</label>
+                        <input type="text" id="usuarioMatricula" placeholder="Matrícula do usuário">
+                    </div>
+                    <div class="form-group">
+                        <label for="usuarioDepartamento">Departamento</label>
+                        <input type="text" id="usuarioDepartamento" placeholder="Departamento (opcional)">
+                    </div>
+                    <div class="form-group form-group--top">
+                        <label for="usuarioAtivo">Usuário ativo</label>
+                        <input type="checkbox" id="usuarioAtivo" checked>
+                    </div>
+                </div>
+                <div class="table-actions form-actions">
+                    <button type="submit" class="btn-primary">Salvar Usuário</button>
+                    <button type="button" id="btnCancelarUsuario" class="btn-secondary">Cancelar</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table-simple">
+                <thead>
+                    <tr><th>Nome</th><th>E-mail</th><th>Função</th><th>Matrícula</th><th>Status</th><th>Ações</th></tr>
+                </thead>
+                <tbody id="corpoUsuarios"></tbody>
+            </table>
+        </div>
+    </div>
+</section>

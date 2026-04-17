@@ -1,0 +1,78 @@
+<section id="tab-gastos" role="tabpanel" class="tab-content hidden">
+    <div class="card-premium">
+        
+        <div class="table-header flex-header">
+            <div class="header-title">
+                <h2>📊 Análise de Gastos</h2>
+                <p class="section-subtitle">Acompanhe e filtre o histórico de despesas do seu negócio</p>
+            </div>
+        </div>
+
+        <div class="filter-bar-modern">
+            <div class="filter-inputs">
+                <div class="form-group-inline">
+                    <label for="periodoData">Por Data</label>
+                    <input type="date" id="periodoData" class="input-modern">
+                </div>
+                
+                <div class="form-group-inline">
+                    <label for="periodoMes">Por Mês</label>
+                    <input type="month" id="periodoMes" class="input-modern">
+                </div>
+                
+                <div class="form-group-inline">
+                    <label for="periodoAno">Por Ano</label>
+                    <input type="number" id="periodoAno" min="2000" max="2100" step="1" placeholder="Ex: 2024" class="input-modern">
+                </div>
+            </div>
+            
+            <button id="btnAtualizarGastos" type="button" class="btn-primary btn-filter">
+                <span>🔄</span> Atualizar
+            </button>
+        </div>
+
+        <div class="summary-grid period-summary-grid">
+            <div class="card-stat-modern">
+                <div class="stat-icon icon-dia">📅</div>
+                <div class="stat-details">
+                    <span>Gasto na Data</span>
+                    <h2 id="gasto-dia">R$ 0,00</h2>
+                </div>
+            </div>
+            
+            <div class="card-stat-modern">
+                <div class="stat-icon icon-mes">📊</div>
+                <div class="stat-details">
+                    <span>Gasto no Mês</span>
+                    <h2 id="gasto-mes">R$ 0,00</h2>
+                </div>
+            </div>
+            
+            <div class="card-stat-modern">
+                <div class="stat-icon icon-ano">📆</div>
+                <div class="stat-details">
+                    <span>Gasto no Ano</span>
+                    <h2 id="gasto-ano">R$ 0,00</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="period-table-section">
+            <h3 class="section-title-sm">Resumo Detalhado</h3>
+            
+            <div class="table-responsive">
+                <table class="table-premium" id="tableGastosPeriodo">
+                    <thead>
+                        <tr>
+                            <th>Período</th>
+                            <th class="text-right">Total Gasto</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpoGastosPeriodo">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</section>

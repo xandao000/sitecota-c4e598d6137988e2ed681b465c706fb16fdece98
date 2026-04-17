@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Faculdade Paulo Picanço - Cotação</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div id="loginScreen" class="login-screen hidden">
+        <div id="loginForm" class="login-card card-premium">
+            <h2>Entrar no Sistema</h2>
+            <div id="loginFeedback" class="login-feedback hidden" role="alert" aria-live="assertive"></div>
+            <form id="formLogin" class="login-form">
+                <div class="form-group">
+                    <label for="loginUsuario">Usuário</label>
+                    <input type="text" id="loginUsuario" placeholder="Digite seu nome de usuário" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginSenha">Senha</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="loginSenha" placeholder="Digite sua senha" required>
+                        <button type="button" class="btn-toggle-password" onclick="togglePassword('loginSenha', this)" aria-label="Mostrar senha">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+            <p class="login-switch">
+                Não tem uma conta? 
+                <button type="button" class="btn-link" id="btnMostrarCriarConta">Criar conta aqui</button>
+            </p>
+        </div>
+
+        <div id="createAccountForm" class="login-card card-premium hidden">
+            <h2>Criar Conta</h2>
+            <form id="formCriarConta" class="login-form">
+                <div class="form-group">
+                    <label for="criarNome">Nome Completo</label>
+                    <input type="text" id="criarNome" placeholder="Digite seu nome completo" required>
+                </div>
+                <div class="form-group">
+                    <label for="criarEmail">E-mail</label>
+                    <input type="email" id="criarEmail" placeholder="Digite seu endereço de e-mail" required>
+                </div>
+                <div class="form-group">
+                    <label for="criarUsuario">Usuário</label>
+                    <input type="text" id="criarUsuario" placeholder="Escolha um nome de usuário" required>
+                </div>
+                <div class="form-group">
+                    <label for="criarSenha">Senha</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="criarSenha" placeholder="Crie uma senha (mínimo 6 caracteres)" required>
+                        <button type="button" class="btn-toggle-password" onclick="togglePassword('criarSenha', this)" aria-label="Mostrar senha">👁️</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="criarConfirmaSenha">Confirmar Senha</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="criarConfirmaSenha" placeholder="Confirme sua senha" required>
+                        <button type="button" class="btn-toggle-password" onclick="togglePassword('criarConfirmaSenha', this)" aria-label="Mostrar senha">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Criar Conta</button>
+            </form>
+            <p class="login-switch">
+                Já tem uma conta? 
+                <button type="button" class="btn-link" id="btnMostrarLogin">Fazer login</button>
+            </p>
+        </div>
+    </div>
+
+    {% include 'components/sidebar.html' %}
+
+    <main class="main-content">
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        
+        <header class="user-bar">
+            <span id="userGreeting">Usuário: -</span>
+            <div class="user-bar-actions">
+                <button id="btnToggleSidebar" type="button" class="btn-secondary">Esconder menu</button>
+                <button id="btnLogout" type="button" class="btn-secondary">Sair</button>
+            </div>
+        </header>
+        
+        {% block content %}{% endblock %}
+    </main>
+
+    <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalDescription">
+        <div class="modal-backdrop" data-close-modal="true"></div>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="confirmModalTitle">Excluir</h3>
+                <button type="button" class="modal-close" aria-label="Fechar" data-close-modal="true">×</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmModalDescription">Essa ação é irreversível. Confirma a exclusão?</p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="confirmModalCancel">Cancelar</button>
+                <button type="button" class="btn-danger" id="confirmModalConfirm">Excluir Permanentemente</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+    
+    <script>
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                button.textContent = "🙈"; // Muda o ícone (opcional)
+            } else {
+                input.type = "password";
+                button.textContent = "👁️";
+            }
+        }
+    </script>
+</body>
+</html>

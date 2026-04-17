@@ -1,0 +1,87 @@
+<section id="tab-dashboard" role="tabpanel" class="tab-content">
+    <header class="page-header flex-header">
+        <div class="header-title">
+            <h1>📊 Dashboard de Compras</h1>
+            <p class="section-subtitle">Visão geral e métricas do seu sistema de cotações</p>
+        </div>
+    </header>
+
+    <div class="stats-row stats-grid">
+        <div class="card-stat">
+            <div class="stat-icon">📦</div>
+            <div class="stat-info">
+                <span>Materiais</span>
+                <h2 id="dash-qtd-mat">0</h2>
+            </div>
+        </div>
+        
+        <div class="card-stat">
+            <div class="stat-icon">🏢</div>
+            <div class="stat-info">
+                <span>Fornecedores</span>
+                <h2 id="dash-qtd-emp">0</h2>
+            </div>
+        </div>
+        
+        <div class="card-stat">
+            <div class="stat-icon">📝</div>
+            <div class="stat-info">
+                <span>Itens Cotados</span>
+                <h2 id="dash-itens-cotados">0</h2>
+            </div>
+        </div>
+        
+        <div class="card-stat">
+            <div class="stat-icon">💲</div>
+            <div class="stat-info">
+                <span>Média (Melhor Preço)</span>
+                <h2 id="dash-media-preco">R$ 0,00</h2>
+            </div>
+        </div>
+        
+        <div class="card-stat highlight">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+                <span>Economia Otimizada</span>
+                <h2 id="dash-total">R$ 0,00</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-summary card-premium">
+        <div class="table-header">
+            <h2>⚡ Resumo Rápido</h2>
+        </div>
+        <div class="summary-grid">
+            <div class="summary-item">
+                <span class="summary-label">🏆 Melhor Fornecedor</span>
+                <strong id="dash-melhor-fornecedor" class="summary-value">-</strong>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">🏢 Último Fornecedor</span>
+                <strong id="dash-ultimo-fornecedor" class="summary-value">-</strong>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">🏷️ Último Material</span>
+                <strong id="dash-ultimo-material" class="summary-value">-</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-charts chart-grid">
+        <div class="chart-card card-premium">
+            <div class="chart-card-header">
+                <h3>📈 Gastos Mensais</h3>
+            </div>
+            <div class="chart-wrapper" style="position: relative; height: 300px; width: 100%;">
+                <canvas id="graficoGastos"></canvas>
+            </div>
+        </div>
+        <div class="chart-card card-premium">
+            <div class="chart-card-header">
+                <h3>🏆 Top Dentais (Melhor Valor)</h3>
+            </div>
+            <div id="chartTopDentais" class="chart-wrapper"></div>
+        </div>
+    </div>
+</section>
